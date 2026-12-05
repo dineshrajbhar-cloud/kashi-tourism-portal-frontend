@@ -27,7 +27,9 @@ const LINKS = [
   { to: '/gallery', label: 'Gallery' },
   { to: '/about', label: 'About Kashi' },
   { to: '/contact', label: 'Contact' },
-  { to: '/donation', label: 'Donate' },
+  // { to: '/donation', label: 'Donate' },
+  { to: '/donation', label: 'Support Us' },
+  
 ]
 
 /* =========================
@@ -471,37 +473,6 @@ export default function Navbar() {
     Ask AI
   </span>
 </button>
-
-    {/* <button
-      type="button"
-      onClick={toggleAiAssistant}
-      aria-expanded={isAiOpen}
-      aria-label="Ask AI"
-      className="
-      fixed top-20 right-3 z-[60]
-      md:top-24 md:right-6
-      inline-flex w-max
-      items-center justify-center
-      h-10 px-2
-      md:h-11 md:px-5
-      whitespace-nowrap
-      rounded-full
-      border border-white/40
-      bg-white/15
-      backdrop-blur-xl
-      text-orange-700
-      text-xs md:text-sm
-      shadow-[0_8px_32px_rgba(0,0,0,0.12)]
-      ring-1 ring-white/20
-      transition-all duration-300
-      hover:bg-white/25
-      hover:scale-105
-      active:scale-95"
-    >
-    <span className="font-serif text-sm font-extrabold italic tracking-wide text-orange-700">
-      Ask AI
-    </span>
-    </button> */}
 
     {/* AI Assistant Panel */}
 

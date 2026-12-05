@@ -50,7 +50,7 @@ export default function Donation() {
         }))
     }
 
-    // Handle donation
+    // Handle contribution
     const handleDonate = async (e) => {
 
         e.preventDefault()
@@ -83,7 +83,7 @@ export default function Donation() {
 
                 name: 'Kashi Tourism Portal',
 
-                description: 'Donation for Kashi Tourism',
+                description: 'Voluntary contribution to support Kashi Tourism Portal',
 
                 order_id: order.razorpayOrderId,
 
@@ -109,7 +109,7 @@ export default function Donation() {
                             response
                         )
 
-                        // 5. Send actual payment details to backend
+                        // 5. Verify payment through backend
                         const verificationResponse =
                             await verifyDonationPayment({
 
@@ -129,7 +129,7 @@ export default function Donation() {
                             verificationResponse
                         )
 
-                        toast.success('Donation Successful!', {
+                        toast.success('Contribution Successful!', {
                             description: 'Thank you! Your contribution has been verified successfully.',
                             duration: 5000,
                         })
@@ -186,20 +186,26 @@ export default function Donation() {
             razorpay.open()
 
         } catch (error) {
-            console.error('Donation Error:', error)
+
+            console.error('Contribution Error:', error)
 
             if (error.response?.status === 401) {
+
                 toast.error('Sign In Required', {
-                    description: 'You need to sign in first to make a donation.',
+                    description: 'Please sign in first to support Kashi Tourism Portal.',
                     duration: 5000,
                 })
+
             } else if (error.response?.status === 403) {
+
                 toast.error('Access Denied', {
                     description: 'You are not authorized to perform this action.',
                     duration: 5000,
                 })
+
             } else {
-                toast.error('Unable to Process Donation', {
+
+                toast.error('Unable to Process Contribution', {
                     description:
                         error.response?.data?.message ||
                         error.message ||
@@ -207,6 +213,7 @@ export default function Donation() {
                     duration: 5000,
                 })
             }
+
         } finally {
 
             setLoading(false)
@@ -223,23 +230,24 @@ export default function Donation() {
                 <div className="mb-8 text-center">
 
                     <h1 className="text-3xl font-bold text-gray-900">
-                        Support Kashi Tourism
+                        Support Kashi Tourism Portal
                     </h1>
 
                     <p className="mt-3 text-gray-600">
-                        Your contribution helps us preserve and promote
-                        the cultural heritage of Kashi.
+                        Your voluntary contribution helps us cover server costs,
+                        maintain this platform, and keep this digital Kashi travel
+                        guide free for travelers.
                     </p>
 
                 </div>
 
-                {/* Donation Form */}
+                {/* Contribution Form */}
                 <form
                     onSubmit={handleDonate}
                     className="space-y-5"
                 >
 
-                    {/* Donor Name */}
+                    {/* Full Name */}
                     <div>
 
                         <label className="mb-2 block font-medium">
@@ -259,7 +267,7 @@ export default function Donation() {
 
                     </div>
 
-                    {/* Donor Email */}
+                    {/* Email Address */}
                     <div>
 
                         <label className="mb-2 block font-medium">
@@ -279,7 +287,7 @@ export default function Donation() {
 
                     </div>
 
-                    {/* Donor Phone */}
+                    {/* Mobile Number */}
                     <div>
 
                         <label className="mb-2 block font-medium">
@@ -300,11 +308,11 @@ export default function Donation() {
 
                     </div>
 
-                    {/* Quick Donation Amounts */}
+                    {/* Quick Contribution Amounts */}
                     <div>
 
                         <label className="mb-3 block font-medium">
-                            Select Donation Amount
+                            Select Contribution Amount
                         </label>
 
                         <div className="grid grid-cols-2 gap-3">
@@ -335,11 +343,11 @@ export default function Donation() {
 
                     </div>
 
-                    {/* Custom Amount */}
+                    {/* Custom Contribution Amount */}
                     <div>
 
                         <label className="mb-2 block font-medium">
-                            Custom Amount (₹)
+                            Custom Contribution Amount (₹)
                         </label>
 
                         <input
@@ -355,7 +363,7 @@ export default function Donation() {
 
                     </div>
 
-                    {/* Donate Button */}
+                    {/* Support Button */}
                     <button
                         type="submit"
                         disabled={loading}
@@ -363,7 +371,7 @@ export default function Donation() {
                     >
                         {loading
                             ? 'Processing...'
-                            : 'Donate Now'}
+                            : 'Support Now'}
                     </button>
 
                 </form>
