@@ -2,6 +2,9 @@
 @import "@fontsource-variable/fraunces";
 @import "@fontsource-variable/manrope";
 
+/* Manual Dark / Light Theme Control */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
@@ -181,4 +184,29 @@
     transition-duration: 0.01ms !important;
   }
   .reveal { opacity: 1; transform: none; }
+}
+
+/* =========================
+   Dark Mode
+========================= */
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  html.dark body {
+    background-color: var(--color-night-950);
+    color: var(--color-night-50);
+  }
 }

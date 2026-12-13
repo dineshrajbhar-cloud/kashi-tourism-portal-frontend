@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Sun, Moon } from 'lucide-react'
 import {
   ChevronDown,
   LayoutDashboard,
@@ -194,6 +195,20 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [isAiOpen, setIsAiOpen] = useState(false)
 
+  // Dark / Light Theme
+  const [isDark, setIsDark] = useState(() => {
+    return localStorage.getItem('theme') === 'dark'
+  })
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDark)
+    localStorage.setItem('theme', isDark ? 'dark' : 'light')
+  }, [isDark])
+
+  const toggleTheme = () => {
+    setIsDark((prev) => !prev)
+  }
+
   const overHero = pathname === '/'
   const solid = !overHero || scrolled || mobileOpen
 
@@ -334,7 +349,26 @@ export default function Navbar() {
 
           </div>
 
-          {/* Desktop Authentication */}
+          {/* Theme Toggle Button */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              className={cn(
+                'hidden md:flex rounded-full p-2.5 transition',
+                solid
+                  ? 'text-night-800 hover:bg-night-50'
+                  : 'text-white hover:bg-white/15'
+              )}
+            >
+              {isDark ? (
+                <Sun className="h-5 w-5" />
+              ) : (
+                <Moon className="h-5 w-5" />
+              )}
+            </button>
+
+            {/* Desktop Authentication */}
 
             <div className="hidden items-center gap-2 md:flex">
               {status === 'loading' ? null : isAuthenticated ? (
@@ -367,6 +401,25 @@ export default function Navbar() {
   {status !== 'loading' && isAuthenticated && (
     <NotificationBell />
   )}
+
+          {/* Mobile Theme Toggle */}
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+          className={cn(
+            'rounded-full p-2.5 transition',
+            solid
+              ? 'text-night-800 hover:bg-night-50'
+              : 'text-white hover:bg-white/15'
+          )}
+        >
+          {isDark ? (
+            <Sun className="h-5 w-5" />
+          ) : (
+            <Moon className="h-5 w-5" />
+          )}
+        </button>
 
     {/* Mobile Menu Toggle */}
             <button
