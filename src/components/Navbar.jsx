@@ -435,8 +435,10 @@ export default function Navbar() {
         {mobileOpen && (
           <div
             id="mobile-menu"
-            className="animate-fade-in border-t border-sand-200 bg-sand-50 px-4 pt-3 pb-6 md:hidden"
+            className="animate-fade-in border-t border-sand-200 bg-sand-50 px-4 pt-3 pb-6 shadow-lg dark:border-slate-700 dark:bg-night-950 md:hidden"
           >
+
+            
             <div className="flex flex-col gap-1">
               {LINKS.map((link) => (
                 <NavLink
@@ -445,10 +447,10 @@ export default function Navbar() {
                   end={link.end}
                   className={({ isActive }) =>
                     cn(
-                      'rounded-xl px-4 py-3 text-base font-semibold',
+                      'rounded-xl px-4 py-3 text-base font-semibold transition-colors',
                       isActive
-                        ? 'bg-saffron-100 text-saffron-800'
-                        : 'text-night-800 hover:bg-night-50',
+                        ? 'bg-saffron-100 text-saffron-800 dark:bg-saffron-500/20 dark:text-saffron-300'
+                        : 'text-night-800 hover:bg-night-50 dark:text-slate-200 dark:hover:bg-white/10',
                     )
                   }
                 >
@@ -459,7 +461,7 @@ export default function Navbar() {
 
             {/* Mobile Authentication */}
 
-            <div className="mt-4 flex flex-col gap-3 border-t border-sand-200 pt-4">
+            <div className="mt-4 flex flex-col gap-3 border-t border-sand-200 pt-4 dark:border-slate-700">
               {status === 'loading' ? null : isAuthenticated ? (
                 <MobileAccount />
               ) : (

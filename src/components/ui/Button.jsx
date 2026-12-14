@@ -6,7 +6,7 @@ const base =
   'inline-flex items-center justify-center gap-2 rounded-full font-semibold transition duration-200 select-none disabled:cursor-not-allowed disabled:opacity-60'
 
 const variants = {
-  primary: 'bg-saffron-500 text-night-950 shadow-sm hover:bg-saffron-400 active:bg-saffron-600',
+  primary: 'bg-saffron-500 text-night-950 shadow-md hover:bg-saffron-400 active:bg-saffron-600 dark:bg-[#f99f2f] dark:text-[#0e0c20] dark:hover:bg-[#ffb95c] dark:shadow-lg',
   dark: 'bg-night-800 text-sand-50 hover:bg-night-700 active:bg-night-900',
   outline: 'border border-night-200 bg-white/70 text-night-800 hover:border-night-400 hover:bg-white',
   light: 'bg-white/15 text-white ring-1 ring-white/40 backdrop-blur hover:bg-white/25',
