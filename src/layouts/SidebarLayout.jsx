@@ -86,7 +86,7 @@ export default function SidebarLayout({ title, subtitle, links }) {
   }, [drawerOpen])
 
   return (
-    <div className="min-h-dvh bg-sand-100">
+    <div className="min-h-dvh bg-sand-100 dark:bg-night-950 transition-colors duration-300">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-72 bg-night-900 lg:block">
         <SidebarContent title={title} subtitle={subtitle} links={links} />
       </aside>

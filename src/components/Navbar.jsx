@@ -78,7 +78,7 @@ function UserMenu({ solid }) {
   }
 
   const itemClass =
-    'flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-night-800 hover:bg-sand-100'
+    'flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-night-800 hover:bg-sand-100 dark:!text-white dark:hover:bg-white/10'
 
   return (
     <div className="relative" ref={menuRef}>
@@ -88,11 +88,11 @@ function UserMenu({ solid }) {
         aria-expanded={open}
         aria-haspopup="menu"
         className={cn(
-          'flex items-center gap-2 rounded-full py-1.5 pr-3 pl-1.5 text-sm font-semibold transition',
-          solid
-            ? 'text-night-800 hover:bg-night-50'
-            : 'text-white hover:bg-white/15',
-        )}
+        'flex items-center gap-2 rounded-full py-1.5 pr-3 pl-1.5 text-sm font-semibold transition',
+        solid
+          ? 'text-night-800 hover:bg-night-50 dark:text-white dark:hover:bg-white/10'
+          : 'text-white hover:bg-white/15',
+      )}
       >
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-saffron-500 text-sm font-bold text-night-950">
           {user?.name?.charAt(0).toUpperCase() || (
@@ -116,14 +116,14 @@ function UserMenu({ solid }) {
       {open && (
         <div
           role="menu"
-          className="absolute right-0 mt-3 w-64 animate-fade-in rounded-2xl bg-white p-2 shadow-lift ring-1 ring-sand-200"
+          className="absolute right-0 mt-3 w-64 animate-fade-in rounded-2xl bg-white p-2 shadow-lift ring-1 ring-sand-200 dark:bg-night-900 dark:ring-white/10"
         >
-          <div className="border-b border-sand-200 px-3 pt-2 pb-3">
-            <p className="truncate text-sm font-semibold text-night-900">
+          <div className="border-b border-sand-200 px-3 pt-2 pb-3 dark:border-white/10">
+            <p className="truncate text-sm font-semibold text-night-900 dark:text-white">
               {user?.name}
             </p>
 
-            <p className="truncate text-xs text-muted">
+            <p className="truncate text-xs text-muted dark:text-slate-400">
               {user?.email}
             </p>
           </div>
@@ -259,7 +259,7 @@ export default function Navbar() {
       solid
         ? isActive
           ? 'bg-saffron-100 text-saffron-800'
-          : 'text-night-700 hover:bg-night-50'
+          : 'text-night-700 hover:bg-night-50 dark:text-slate-200 dark:hover:bg-white/10'
         : isActive
           ? 'bg-white/20 text-white'
           : 'text-white/90 hover:bg-white/15',
@@ -273,13 +273,13 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={cn(
-          'fixed inset-x-0 top-0 z-50 transition duration-300',
-          solid
-            ? 'bg-sand-50/92 shadow-[0_1px_0_0_var(--color-sand-200)] backdrop-blur-lg'
-            : 'bg-transparent',
-        )}
-      >
+          className={cn(
+            'fixed inset-x-0 top-0 z-50 transition duration-300',
+            solid
+              ? 'bg-sand-50/92 dark:bg-night-950 shadow-[0_1px_0_0_var(--color-sand-200)] dark:shadow-white/10 backdrop-blur-lg'
+              : 'bg-transparent',
+          )}
+        >
         <nav
           aria-label="Main"
           className="mx-auto flex h-18 w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
@@ -297,7 +297,9 @@ export default function Navbar() {
               <span
                 className={cn(
                   'block font-display text-xl font-semibold',
-                  solid ? 'text-night-900' : 'text-white',
+                  solid
+                  ? 'text-night-900 dark:text-white'
+                  : 'text-white'
                 )}
               >
                 Kashi
@@ -329,23 +331,6 @@ export default function Navbar() {
                 {link.label}
               </NavLink>
             ))}
-
-            {/* Desktop AI Button */}
-
-            {/* <button
-              type="button"
-              onClick={toggleAiAssistant}
-              aria-expanded={isAiOpen}
-              aria-label="Toggle Kashi AI Assistant"
-              className={cn(
-                'whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition',
-                solid
-                  ? 'bg-saffron-100 text-saffron-800 hover:bg-saffron-200'
-                  : 'bg-white/15 text-white hover:bg-white/25',
-              )}
-            >
-              ✨ AI Assistant
-            </button> */}
 
           </div>
 
