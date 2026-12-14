@@ -24,11 +24,11 @@ import NotificationBell from '@/components/notifications/NotificationBell'
 
 const LINKS = [
   { to: '/', label: 'Home', end: true },
+  { to: '/map', label: 'Explore Map' },
   { to: '/destinations', label: 'Destinations' },
   { to: '/gallery', label: 'Gallery' },
   { to: '/about', label: 'About Kashi' },
   { to: '/contact', label: 'Contact' },
-  // { to: '/donation', label: 'Donate' },
   { to: '/donation', label: 'Support Us' },
   
 ]

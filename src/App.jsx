@@ -22,6 +22,7 @@ import Login from '@/pages/Login'
 import NotFound from '@/pages/NotFound'
 import Register from '@/pages/Register'
 import Donation from '@/pages/Donation'
+import MapPage from '@/pages/MapPage'
 
 // Admin pages - Lazy Loading
 const AdminDonations = lazy(() => import('@/pages/admin/AdminDonations'))
@@ -71,6 +72,9 @@ export default function App() {
 
             <Route path="forbidden" element={<Forbidden />} />
             <Route path="*" element={<NotFound />} />
+
+            <Route path="map" element={<MapPage />} />
+            
           </Route>
 
           {/* Authentication Routes */}
